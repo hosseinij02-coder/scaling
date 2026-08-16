@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>چالش هک رشد | تخصیص بودجه بازاریابی</title>
+<meta name="description" content="یک بازی شبیه‌سازی تصمیم‌گیری بودجه بازاریابی؛ یاد بگیرید چرا تست‌کردن قبل از هزینه‌کردن، نتیجه بهتری می‌دهد.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="stage" id="stage">
+
+  <!-- ============ COVER ============ -->
+  <section class="screen active" id="screen-cover">
+    <div class="cover">
+      <div class="cover__glow" aria-hidden="true"></div>
+      <img class="cover__logo" src="assets/logo.png" alt="نشان بازی" />
+      <p class="cover__eyebrow">یک شبیه‌سازی تصمیم‌گیری بازاریابی</p>
+      <h1 class="cover__title">بازی ویژه دورهمی مدیرعامل‌ها و صاحبان کسب‌وکار</h1>
+      <p class="cover__lede">۱۰۰۰ سکه بودجه بازاریابی داری. باید تصمیم بگیری روی کدوم کانال‌ها خرج کنی. یک بار بدون اطلاعات، یک بار با تستِ اول. آخرش می‌بینی کدوم روش نتیجه بهتری می‌ده.</p>
+      <button class="btn btn--gold" id="btn-start">شروع بازی</button>
+      <p class="cover__hint">حدود ۵ دقیقه زمان می‌بره</p>
+    </div>
+  </section>
+
+  <!-- ============ BRIEFING 1 ============ -->
+  <section class="screen" id="screen-briefing1">
+    <div class="panel">
+      <p class="panel__eyebrow">دور اول</p>
+      <h2 class="panel__title">همه بودجه رو یک‌جا تخصیص بده</h2>
+      <div class="panel__body">
+        <p>یک استارتاپ تازه راه‌اندازی کردی و <strong class="ink-gold">۱٬۰۰۰ سکه</strong> بودجه بازاریابی داری.</p>
+        <p>پیش‌ روت ۶ کانال مختلف هست. هیچ داده‌ی قبلی از عملکردشون نداری؛ باید فقط با شهود و تجربه‌ی خودت تصمیم بگیری.</p>
+        <p><strong class="ink-danger">۳ دقیقه</strong> وقت داری تا کل بودجه رو بین کانال‌ها تقسیم کنی و کمپین رو اجرا کنی. اگه زمان تموم بشه، هر بخشی از بودجه که تخصیص نداده باشی، از دست می‌ره.</p>
+      </div>
+      <button class="btn btn--gold" id="btn-to-round1">بریم سراغ تخصیص بودجه</button>
+    </div>
+  </section>
+
+  <!-- ============ ROUND 1: ALLOCATION ============ -->
+  <section class="screen" id="screen-round1">
+    <header class="game-header">
+      <div class="game-header__meta">
+        <span class="tag">دور ۱ · بدون تست</span>
+        <h2 class="game-header__title">بودجه‌ت رو بین کانال‌ها تقسیم کن</h2>
+      </div>
+      <div class="hud">
+        <div class="hud__item">
+          <span class="hud__label">سکه باقی‌مانده</span>
+          <span class="hud__value mono" id="r1-remaining">۱٬۰۰۰</span>
+        </div>
+        <div class="hud__timer" id="r1-timer-wrap">
+          <svg class="hud__ring" viewBox="0 0 64 64" aria-hidden="true">
+            <circle class="hud__ring-track" cx="32" cy="32" r="27"></circle>
+            <circle class="hud__ring-progress" id="r1-ring" cx="32" cy="32" r="27"></circle>
+          </svg>
+          <span class="hud__timer-value mono" id="r1-timer">۰۳:۰۰</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="budget-bar">
+      <div class="budget-bar__fill" id="r1-budget-fill"></div>
+    </div>
+
+    <div class="channels" id="r1-channels"></div>
+
+    <div class="action-bar">
+      <p class="action-bar__hint" id="r1-hint">هر مقدار خواستی تخصیص بده، لازم نیست حتماً همه‌ی ۱٬۰۰۰ سکه رو خرج کنی.</p>
+      <button class="btn btn--gold btn--wide" id="btn-run-round1">اجرای کمپین</button>
+    </div>
+  </section>
+
+  <!-- ============ ROUND 1: RESULTS ============ -->
+  <section class="screen" id="screen-result1">
+    <div class="panel panel--wide">
+      <p class="panel__eyebrow">نتیجه دور ۱</p>
+      <h2 class="panel__title">این‌طوری جواب داد</h2>
+      <p class="panel__sub" id="r1-summary"></p>
+      <div class="results" id="r1-results"></div>
+      <div class="callout" id="r1-callout"></div>
+      <button class="btn btn--gold" id="btn-to-briefing2">بریم سراغ دور دوم</button>
+    </div>
+  </section>
+
+  <!-- ============ BRIEFING 2 ============ -->
+  <section class="screen" id="screen-briefing2">
+    <div class="panel">
+      <p class="panel__eyebrow">دور دوم</p>
+      <h2 class="panel__title">این بار اول تست کن</h2>
+      <div class="panel__body">
+        <p>حالا یک محصول تازه داری و بازار متفاوته؛ یعنی عملکرد کانال‌ها این‌بار فرق می‌کنه و باید از صفر بسنجی‌شون.</p>
+        <p>این‌بار قانون فرق می‌کنه: اول فقط <strong class="ink-gold">۱۰۰ سکه</strong> بهت می‌دیم تا بین کانال‌ها تست کنی و ببینی کدوم بهتر جواب می‌ده.</p>
+        <p>بعد از دیدن نتیجه‌ی تست، <strong class="ink-gold">۹۰۰ سکه‌ی</strong> باقی‌مانده رو با آگاهی بیشتر تخصیص می‌دی. این بار عجله‌ای در کار نیست؛ با خیال راحت فکر کن.</p>
+      </div>
+      <button class="btn btn--gold" id="btn-to-round2test">بریم سراغ تست</button>
+    </div>
+  </section>
+
+  <!-- ============ ROUND 2: TEST ============ -->
+  <section class="screen" id="screen-round2test">
+    <header class="game-header">
+      <div class="game-header__meta">
+        <span class="tag tag--test">دور ۲ · مرحله تست</span>
+        <h2 class="game-header__title">۱۰۰ سکه رو برای تست تقسیم کن</h2>
+      </div>
+      <div class="hud">
+        <div class="hud__item">
+          <span class="hud__label">سکه باقی‌مانده</span>
+          <span class="hud__value mono" id="r2t-remaining">۱۰۰</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="budget-bar">
+      <div class="budget-bar__fill" id="r2t-budget-fill"></div>
+    </div>
+
+    <div class="channels" id="r2t-channels"></div>
+
+    <div class="action-bar">
+      <p class="action-bar__hint">این فقط یک تست کوچیکه؛ هدف اینه که یک سرنخ از عملکرد هر کانال به دست بیاری، نه سود زیاد.</p>
+      <button class="btn btn--gold btn--wide" id="btn-run-round2test">اجرای تست</button>
+    </div>
+  </section>
+
+  <!-- ============ ROUND 2: TEST RESULTS ============ -->
+  <section class="screen" id="screen-result2test">
+    <div class="panel panel--wide">
+      <p class="panel__eyebrow">نتیجه‌ی تست</p>
+      <h2 class="panel__title">حالا یک سرنخ داری</h2>
+      <p class="panel__sub">این عدد دقیق نیست، ولی نشون می‌ده کدوم کانال‌ها امیدوارکننده‌ترن.</p>
+      <div class="results results--compact" id="r2t-results"></div>
+      <button class="btn btn--gold" id="btn-to-round2final">تصمیم نهایی برای ۹۰۰ سکه</button>
+    </div>
+  </section>
+
+  <!-- ============ ROUND 2: FINAL ALLOCATION ============ -->
+  <section class="screen" id="screen-round2final">
+    <header class="game-header">
+      <div class="game-header__meta">
+        <span class="tag tag--test">دور ۲ · تصمیم نهایی</span>
+        <h2 class="game-header__title">۹۰۰ سکه باقی‌مانده رو تخصیص بده</h2>
+      </div>
+      <div class="hud">
+        <div class="hud__item">
+          <span class="hud__label">سکه باقی‌مانده</span>
+          <span class="hud__value mono" id="r2f-remaining">۹۰۰</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="budget-bar">
+      <div class="budget-bar__fill" id="r2f-budget-fill"></div>
+    </div>
+
+    <div class="channels" id="r2f-channels"></div>
+
+    <div class="action-bar">
+      <p class="action-bar__hint">با توجه به نتیجه‌ی تست، بودجه رو جایی بذار که فکر می‌کنی بهترین بازده رو داره.</p>
+      <button class="btn btn--gold btn--wide" id="btn-run-round2final">اجرای کمپین نهایی</button>
+    </div>
+  </section>
+
+  <!-- ============ ROUND 2: FINAL RESULTS ============ -->
+  <section class="screen" id="screen-result2final">
+    <div class="panel panel--wide">
+      <p class="panel__eyebrow">نتیجه‌ی نهایی دور ۲</p>
+      <h2 class="panel__title">حاصل تست + تصمیم آگاهانه</h2>
+      <p class="panel__sub" id="r2f-summary"></p>
+      <div class="results" id="r2f-results"></div>
+      <button class="btn btn--gold" id="btn-to-summary">مقایسه‌ی دو دور</button>
+    </div>
+  </section>
+
+  <!-- ============ FINAL SUMMARY ============ -->
+  <section class="screen" id="screen-summary">
+    <div class="panel panel--wide">
+      <p class="panel__eyebrow">جمع‌بندی</p>
+      <h2 class="panel__title">تست‌کردن چقدر فرق ساخت؟</h2>
+      <p class="panel__sub">چون شرایط بازار در هر دور فرق داشت، مقایسه‌ی درست، عدد خام نیست؛ درصدیه که از سقفِ نظریِ همون دور به دست آوردی.</p>
+
+      <div class="compare" id="compare-cards"></div>
+
+      <div class="callout callout--summary" id="summary-message"></div>
+
+      <button class="btn btn--gold" id="btn-restart">یک دور دیگه بازی کن</button>
+    </div>
+  </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
